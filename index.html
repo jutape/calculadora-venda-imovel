@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Venda de Imóvel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-background min-h-screen antialiased">
+
+    <!-- Header Clean -->
+    <header class="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div class="container mx-auto flex h-14 items-center justify-between px-4">
+            <div class="flex items-center gap-2">
+                <i data-lucide="calculator" class="h-5 w-5 text-lime-600"></i>
+                <span class="text-lg font-semibold text-lime-600">Calculadora de Venda de Imóvel</span>
+            </div>
+            <button 
+                onclick="document.getElementById('howItWorks').scrollIntoView({ behavior: 'smooth' })"
+                class="text-sm font-medium text-muted-foreground hover:text-lime-600 transition-colors flex items-center gap-1.5"
+            >
+                <i data-lucide="help-circle" class="h-4 w-4"></i>
+                Como funciona
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section - Formulário Centralizado (100vh) -->
+        <section id="formSection" class="min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-4 py-8 transition-opacity duration-500">
+            <div class="w-full max-w-md space-y-6">
+                <div class="text-center space-y-2">
+                    <h1 class="text-3xl font-bold tracking-tight text-foreground">Simule sua Venda</h1>
+                    <p class="text-sm text-muted-foreground">Preencha os dados para calcular</p>
+                </div>
+                
+                <form id="financingForm" class="space-y-4">
+                    <!-- Valor Total do Imóvel -->
+                    <div class="space-y-2">
+                        <label for="totalValue" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-2">
+                            <i data-lucide="home" class="h-4 w-4 text-lime-600"></i>
+                            Valor Total do Imóvel
+                        </label>
+                        <input 
+                            type="text" 
+                            id="totalValue" 
+                            name="totalValue" 
+                            placeholder="R$ 0,00"
+                            required
+                            class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                    </div>
+
+                    <!-- Valor da Entrada -->
+                    <div class="space-y-2">
+                        <label for="downPayment" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-2">
+                            <i data-lucide="wallet" class="h-4 w-4 text-lime-600"></i>
+                            Valor da Entrada
+                        </label>
+                        <input 
+                            type="text" 
+                            id="downPayment" 
+                            name="downPayment" 
+                            placeholder="R$ 0,00"
+                            required
+                            class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                    </div>
+
+                    <!-- Valor da Parcela Mensal -->
+                    <div class="space-y-2">
+                        <label for="monthlyPayment" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-2">
+                            <i data-lucide="calendar" class="h-4 w-4 text-lime-600"></i>
+                            Valor da Parcela Mensal
+                        </label>
+                        <input 
+                            type="text" 
+                            id="monthlyPayment" 
+                            name="monthlyPayment" 
+                            placeholder="R$ 0,00"
+                            required
+                            class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                    </div>
+
+                    <!-- Taxa de Juros -->
+                    <div class="space-y-2">
+                        <label for="interestRate" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-2">
+                            <i data-lucide="trending-up" class="h-4 w-4 text-lime-600"></i>
+                            Taxa de Juros Mensal
+                        </label>
+                        <input 
+                            type="text" 
+                            id="interestRate" 
+                            name="interestRate" 
+                            placeholder="0,00%"
+                            required
+                            class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                    </div>
+
+                    <!-- Botão Calcular -->
+                    <button 
+                        type="submit" 
+                        class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-lime-600 text-white hover:bg-lime-600/90 h-10 px-4 py-2 w-full gap-2"
+                    >
+                        <i data-lucide="calculator" class="h-4 w-4"></i>
+                        Calcular Proposta
+                    </button>
+                </form>
+
+                <!-- Mensagem de Erro -->
+                <div id="errorMessage" class="hidden rounded-lg border border-destructive bg-destructive/10 p-4 text-sm text-destructive">
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section id="results" class="hidden min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-4 py-8 opacity-0 transition-opacity duration-500">
+            <div class="w-full max-w-4xl space-y-6">
+                <div class="space-y-1 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight">Resultados da Simulação</h2>
+                    <p class="text-sm text-muted-foreground">Confira os detalhes da sua venda</p>
+                </div>
+            
+            <!-- Grid de Resultados -->
+            <div class="grid gap-4 md:grid-cols-2">
+                <!-- Duração -->
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-6 space-y-2">
+                    <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                        <i data-lucide="clock" class="h-4 w-4"></i>
+                        <span>Duração</span>
+                    </div>
+                    <div class="text-2xl font-bold" id="numberOfPayments">-</div>
+                    <p class="text-xs text-muted-foreground" id="yearsMonths">-</p>
+                </div>
+
+                <!-- Valor Total do Imóvel -->
+                <div class="rounded-lg border border-lime-200 bg-lime-50 text-card-foreground shadow-sm p-6 space-y-2">
+                    <div class="flex items-center gap-2 text-sm font-medium text-lime-700">
+                        <i data-lucide="dollar-sign" class="h-4 w-4"></i>
+                        <span>Valor Total do Imóvel</span>
+                    </div>
+                    <div class="text-2xl font-bold text-lime-700" id="totalReceived">-</div>
+                    <p class="text-xs text-lime-600">Valor da venda</p>
+                </div>
+
+                <!-- Saldo a Pagar -->
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-6 space-y-2">
+                    <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                        <i data-lucide="piggy-bank" class="h-4 w-4"></i>
+                        <span>Saldo a Pagar</span>
+                    </div>
+                    <div class="text-2xl font-bold" id="totalFinanced">-</div>
+                    <p class="text-xs text-muted-foreground">Entrada + Parcelas</p>
+                </div>
+
+                <!-- Juros Recebidos -->
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-6 space-y-2">
+                    <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                        <i data-lucide="trending-up" class="h-4 w-4"></i>
+                        <span>Juros Recebidos</span>
+                    </div>
+                    <div class="text-2xl font-bold text-lime-600" id="totalInterest">-</div>
+                    <p class="text-xs text-muted-foreground">Lucro com juros</p>
+                </div>
+            </div>
+
+            <!-- Detalhamento -->
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+                <div class="p-6 space-y-4">
+                    <h3 class="text-xl font-semibold tracking-tight flex items-center gap-2">
+                        <i data-lucide="list" class="h-5 w-5 text-lime-600"></i>
+                        Detalhamento Completo
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between py-2 text-sm">
+                            <span class="text-muted-foreground">Valor do Imóvel (Venda)</span>
+                            <span class="font-medium" id="breakdownTotalValue">-</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 text-sm border-t">
+                            <span class="text-muted-foreground">Entrada Recebida</span>
+                            <span class="font-medium text-lime-600" id="breakdownDownPayment">-</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 text-sm border-t">
+                            <span class="text-muted-foreground">Saldo a Pagar</span>
+                            <span class="font-medium" id="breakdownFinanced">-</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 text-sm border-t">
+                            <span class="text-muted-foreground">Parcelas Mensais</span>
+                            <span class="font-medium" id="breakdownMonthlyPayment">-</span>
+                        </div>
+                        <p class="text-xs text-muted-foreground italic pl-4">* Valor já incluso os juros</p>
+                        <div class="flex items-center justify-between py-2 text-sm border-t">
+                            <span class="text-muted-foreground">Total das Parcelas</span>
+                            <span class="font-medium" id="breakdownTotalPayments">-</span>
+                        </div>
+                        <div class="flex items-center justify-between py-3 px-4 mt-4 rounded-md bg-lime-50 border-lime-200 border">
+                            <span class="font-medium text-sm flex items-center gap-2">
+                                <i data-lucide="check-circle" class="h-4 w-4 text-lime-600"></i>
+                                Total que Você Receberá
+                            </span>
+                            <span class="text-lg font-bold text-lime-600" id="breakdownFinalTotal">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button 
+                    id="newProposalBtn"
+                    class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 gap-2"
+                >
+                    <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                    Nova Proposta
+                </button>
+                <button 
+                    id="downloadPdfBtn"
+                    class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-lime-600 text-white hover:bg-lime-600/90 h-10 px-4 py-2 gap-2"
+                >
+                    <i data-lucide="download" class="h-4 w-4"></i>
+                    Baixar Proposta em PDF
+                </button>
+            </div>
+            </div>
+        </section>
+        <section id="howItWorks" class="bg-muted/30 border-t">
+            <div class="container mx-auto px-4 py-12 max-w-4xl space-y-8">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight flex items-center gap-2">
+                        <i data-lucide="book-open" class="h-6 w-6 text-lime-600"></i>
+                        Como funciona o cálculo?
+                    </h2>
+                    <p class="text-sm text-muted-foreground mt-1">
+                        Entenda o Sistema Price e como calculamos sua venda
+                    </p>
+                </div>
+                
+                <p class="text-sm leading-7">
+                    Este simulador utiliza o <strong class="font-semibold text-lime-600">Sistema Price (Tabela Price)</strong>, 
+                    onde as parcelas são fixas e compostas por uma parte de juros e outra de amortização.
+                </p>
+                
+                <!-- Fórmula -->
+                <div class="rounded-lg border bg-lime-50 p-6 space-y-4">
+                    <h3 class="text-lg font-semibold tracking-tight flex items-center gap-2">
+                        <i data-lucide="function-square" class="h-5 w-5 text-lime-600"></i>
+                        Fórmula do Sistema Price
+                    </h3>
+                    <div class="rounded-md bg-white p-4 font-mono text-center text-lime-700 font-semibold text-sm border">
+                        n = log(PMT / (PMT - SD × i)) / log(1 + i)
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-medium">Onde:</p>
+                        <div class="grid gap-1.5 pl-4">
+                            <p><strong class="font-semibold text-lime-600">n</strong> = número de parcelas</p>
+                            <p><strong class="font-semibold text-lime-600">PMT</strong> = valor da parcela mensal</p>
+                            <p><strong class="font-semibold text-lime-600">SD</strong> = saldo devedor (valor total - entrada)</p>
+                            <p><strong class="font-semibold text-lime-600">i</strong> = taxa de juros mensal (em decimal)</p>
+                            <p><strong class="font-semibold text-lime-600">log</strong> = logaritmo natural</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Como funcionam os juros -->
+                <div class="space-y-3">
+                    <h3 class="text-lg font-semibold tracking-tight flex items-center gap-2">
+                        <i data-lucide="info" class="h-5 w-5 text-lime-600"></i>
+                        Como os juros funcionam
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-2 text-sm pl-4 leading-7">
+                        <li>A cada mês, os juros são calculados sobre o saldo devedor restante</li>
+                        <li>A parcela fixa é dividida entre juros e amortização</li>
+                        <li>No início, a maior parte da parcela vai para juros</li>
+                        <li>Com o tempo, mais da parcela vai para amortização do principal</li>
+                    </ol>
+                </div>
+
+                <!-- Exemplo -->
+                <div class="rounded-lg border bg-card p-6 space-y-3">
+                    <h3 class="text-lg font-semibold tracking-tight text-lime-700 flex items-center gap-2">
+                        <i data-lucide="lightbulb" class="h-5 w-5"></i>
+                        Exemplo prático
+                    </h3>
+                    <p class="text-sm leading-7">
+                        <strong class="font-semibold">Dados:</strong> Imóvel de R$ 150.000, entrada de R$ 15.000, 
+                        parcela de R$ 2.000, juros de 1,2% ao mês
+                    </p>
+                    <p class="text-sm leading-7">
+                        <strong class="font-semibold">Resultado:</strong> O sistema calcula automaticamente quantas parcelas 
+                        serão necessárias e o valor total que você receberá ao final da venda.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <style>
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        #results {
+            animation: fade-in 0.5s ease-out;
+        }
+        
+        /* Shadcn color tokens */
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 222.2 84% 4.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 222.2 84% 4.9%;
+            --muted: 210 40% 96.1%;
+            --muted-foreground: 215.4 16.3% 46.9%;
+            --border: 214.3 31.8% 91.4%;
+            --input: 214.3 31.8% 91.4%;
+            --ring: 222.2 84% 4.9%;
+            --destructive: 0 84.2% 60.2%;
+        }
+        
+        .bg-background { background-color: hsl(var(--background)); }
+        .text-foreground { color: hsl(var(--foreground)); }
+        .bg-card { background-color: hsl(var(--card)); }
+        .text-card-foreground { color: hsl(var(--card-foreground)); }
+        .bg-muted { background-color: hsl(var(--muted)); }
+        .text-muted-foreground { color: hsl(var(--muted-foreground)); }
+        .border-input { border-color: hsl(var(--input)); }
+        .ring-ring { --tw-ring-color: hsl(var(--ring)); }
+        .border-destructive { border-color: hsl(var(--destructive)); }
+        .text-destructive { color: hsl(var(--destructive)); }
+        .bg-destructive\/10 { background-color: hsl(var(--destructive) / 0.1); }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
